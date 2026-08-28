@@ -1,0 +1,67 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Unidad 3 · AlertDialog</title><link rel="stylesheet" href="estilos.css"></head><body><header><div class="w"><b>CTA • Flutter / Dart</b><h1>Unidad 3 · AlertDialog</h1><p>Proceso completo, teoría, código comentado y ejercicios.</p><div class="progress"><b>Progreso: <span data-p>0%</span></b><div class="track"><div class="fill" data-f></div></div><small><span data-d>0</span> de 6 unidades</small></div></div></header><nav><div class="w nav"><a href="index.html">🏠 Inicio</a><a href="01-botones.html">1. Botones</a><a href="02-snackbar.html">2. SnackBar</a><a href="03-alertdialog.html">3. AlertDialog</a><a href="04-navegacion.html">4. Navegación</a><a href="05-menu.html">5. Menú</a><a href="06-integrador.html">6. Integrador</a></div></nav><main class="w"><section class="card"><h2>Introducción</h2><p>Cuando un mensaje requiere atención o confirmación usamos <b>AlertDialog</b>. La apertura de la ventana también estará dentro de un método.</p></section>
+<section class="card"><h2>📘 Mini manual</h2><div class="box"><b>showDialog():</b> abre el diálogo.</div><div class="box"><b>AlertDialog:</b> construye la ventana.</div><div class="box"><b>actions:</b> botones de la ventana.</div><div class="flow">Botón → mostrarAlerta() → showDialog() → AlertDialog</div></section>
+<section class="card"><h2>🛠️ Desde cero</h2><div class="step">Crear <code>alerta_app</code> y reemplazar <code>lib/main.dart</code>.</div></section>
+<section class="card"><h2>👨‍🏫 Código completo comentado</h2><div class="code">import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const MiApp());
+}
+
+class MiApp extends StatelessWidget {
+  const MiApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Principal(),
+    );
+  }
+}
+
+class Principal extends StatefulWidget {
+  const Principal({super.key});
+
+  @override
+  State&lt;Principal&gt; createState() =&gt; _PrincipalState();
+}
+
+class _PrincipalState extends State&lt;Principal&gt; {
+
+  // Método encargado de mostrar la alerta.
+  void mostrarAlerta() {
+    showDialog(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          title: const Text('Confirmación'),
+          content: const Text('¿Desea continuar?'),
+          actions: [
+            TextButton(
+              onPressed: () {
+                // Cerramos la ventana.
+                Navigator.pop(context);
+              },
+              child: const Text('Cerrar'),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('AlertDialog')),
+      body: Center(
+        child: ElevatedButton(
+          // Llamamos al método.
+          onPressed: mostrarAlerta,
+          child: const Text('Mostrar alerta'),
+        ),
+      ),
+    );
+  }
+}</div></section>
+<section class="card"><h2>✏️ Ejercicios</h2><div class="exercise">1. Método <code>mostrarInformacion()</code> con nombre y materia.</div><div class="exercise">2. Método <code>confirmarEliminar()</code> con Cancelar y Aceptar.</div><label class="check"><input type="checkbox" data-c="3"> Unidad completada</label></section><div class="pager"><a class="btn" href="02-snackbar.html">← Anterior</a><a class="btn" href="04-navegacion.html">Siguiente →</a></div></main><footer>CTA • Flutter/Dart</footer><script src="progreso.js"></script></body></html>

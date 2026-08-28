@@ -1,0 +1,75 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Unidad 1 · Botones y métodos</title><link rel="stylesheet" href="estilos.css"></head><body><header><div class="w"><b>CTA • Flutter / Dart</b><h1>Unidad 1 · Botones y métodos</h1><p>Proceso completo, teoría, código comentado y ejercicios.</p><div class="progress"><b>Progreso: <span data-p>0%</span></b><div class="track"><div class="fill" data-f></div></div><small><span data-d>0</span> de 6 unidades</small></div></div></header><nav><div class="w nav"><a href="index.html">🏠 Inicio</a><a href="01-botones.html">1. Botones</a><a href="02-snackbar.html">2. SnackBar</a><a href="03-alertdialog.html">3. AlertDialog</a><a href="04-navegacion.html">4. Navegación</a><a href="05-menu.html">5. Menú</a><a href="06-integrador.html">6. Integrador</a></div></nav><main class="w"><section class="card"><h2>Introducción</h2><p>Hasta ahora mostramos datos y usamos setState(). Ahora aprenderemos a ejecutar acciones mediante botones, pero manteniendo el código ordenado mediante <b>métodos</b>.</p></section>
+<section class="card"><h2>📘 Mini manual</h2><div class="box"><b>ElevatedButton:</b> widget que representa un botón destacado.</div><div class="box"><b>onPressed:</b> indica qué se ejecutará al presionar.</div><div class="box"><b>Método:</b> bloque de instrucciones creado para realizar una tarea específica.</div><div class="code">// Método sin valor de retorno.
+void mostrarMensaje() {
+  // Aquí se escriben las instrucciones.
+}</div><div class="flow">ElevatedButton → onPressed → mostrarMensaje() → setState()</div></section>
+<section class="card"><h2>🛠️ Desde cero</h2><div class="step">1. VS Code → Ctrl + Shift + P → Flutter: New Project.</div><div class="step">2. Elegir Application y crear <code>botones_app</code>.</div><div class="step">3. Abrir <code>lib/main.dart</code> y reemplazar el código.</div></section>
+<section class="card"><h2>👨‍🏫 Código completo comentado</h2><div class="code">import 'package:flutter/material.dart';
+
+// Inicio de la aplicación.
+void main() {
+  runApp(const MiApp());
+}
+
+// Widget principal.
+class MiApp extends StatelessWidget {
+  const MiApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const MaterialApp(
+      // Quitamos DEBUG.
+      debugShowCheckedModeBanner: false,
+      // Primera pantalla.
+      home: Principal(),
+    );
+  }
+}
+
+// Usamos StatefulWidget porque el mensaje cambiará.
+class Principal extends StatefulWidget {
+  const Principal({super.key});
+
+  @override
+  State&lt;Principal&gt; createState() =&gt; _PrincipalState();
+}
+
+class _PrincipalState extends State&lt;Principal&gt; {
+
+  // Variable que se mostrará en pantalla.
+  String mensaje = 'Esperando...';
+
+  // Método encargado de cambiar el mensaje.
+  void mostrarMensaje() {
+    setState(() {
+      mensaje = '¡Bienvenido a Flutter!';
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Métodos y botones'),
+      ),
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            // Mostramos la variable.
+            Text(mensaje),
+
+            const SizedBox(height: 20),
+
+            ElevatedButton(
+              // El botón llama al método.
+              onPressed: mostrarMensaje,
+              child: const Text('Mostrar mensaje'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}</div><div class="demo"><button onclick="demo('¡Bienvenido a Flutter!')">Mostrar mensaje</button><div id="r" class="result">Esperando...</div></div></section>
+<section class="card"><h2>✏️ Ejercicios</h2><div class="exercise">1. Crear <code>mostrarBienvenida()</code> y llamarlo desde el botón Bienvenida.</div><div class="exercise">2. Crear <code>mostrarDia()</code> y <code>mostrarNoche()</code>, cada uno llamado desde su botón.</div><label class="check"><input type="checkbox" data-c="1"> Unidad completada</label></section><div class="pager"><a class="btn" href="index.html">← Anterior</a><a class="btn" href="02-snackbar.html">Siguiente →</a></div></main><footer>CTA • Flutter/Dart</footer><script src="progreso.js"></script></body></html>

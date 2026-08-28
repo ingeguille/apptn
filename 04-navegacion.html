@@ -1,0 +1,82 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Unidad 4 · Navegación</title><link rel="stylesheet" href="estilos.css"></head><body><header><div class="w"><b>CTA • Flutter / Dart</b><h1>Unidad 4 · Navegación</h1><p>Proceso completo, teoría, código comentado y ejercicios.</p><div class="progress"><b>Progreso: <span data-p>0%</span></b><div class="track"><div class="fill" data-f></div></div><small><span data-d>0</span> de 6 unidades</small></div></div></header><nav><div class="w nav"><a href="index.html">🏠 Inicio</a><a href="01-botones.html">1. Botones</a><a href="02-snackbar.html">2. SnackBar</a><a href="03-alertdialog.html">3. AlertDialog</a><a href="04-navegacion.html">4. Navegación</a><a href="05-menu.html">5. Menú</a><a href="06-integrador.html">6. Integrador</a></div></nav><main class="w"><section class="card"><h2>Introducción</h2><p>Ahora tendremos varias pantallas. Para mantener el programa ordenado, crearemos un <b>método para realizar la navegación</b>.</p></section>
+<section class="card"><h2>📘 Mini manual</h2><div class="box"><b>Navigator.push():</b> abre una pantalla.</div><div class="box"><b>Navigator.pop():</b> regresa.</div><div class="box"><b>MaterialPageRoute:</b> construye la pantalla destino.</div><div class="flow">Botón → abrirClientes() → Navigator.push() → Clientes</div></section>
+<section class="card"><h2>🛠️ Estructura</h2><div class="code">lib/
+├── main.dart
+├── principal.dart
+└── clientes.dart</div></section>
+<section class="card"><h2>main.dart</h2><div class="code">import 'package:flutter/material.dart';
+import 'principal.dart';
+
+void main() {
+  runApp(const MiApp());
+}
+
+class MiApp extends StatelessWidget {
+  const MiApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Principal(),
+    );
+  }
+}</div></section>
+<section class="card"><h2>principal.dart</h2><div class="code">import 'package:flutter/material.dart';
+import 'clientes.dart';
+
+class Principal extends StatefulWidget {
+  const Principal({super.key});
+
+  @override
+  State&lt;Principal&gt; createState() =&gt; _PrincipalState();
+}
+
+class _PrincipalState extends State&lt;Principal&gt; {
+
+  // Método encargado de abrir Clientes.
+  void abrirClientes() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) =&gt; const Clientes(),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Principal')),
+      body: Center(
+        child: ElevatedButton(
+          // Llamamos al método.
+          onPressed: abrirClientes,
+          child: const Text('Ir a Clientes'),
+        ),
+      ),
+    );
+  }
+}</div></section>
+<section class="card"><h2>clientes.dart</h2><div class="code">import 'package:flutter/material.dart';
+
+class Clientes extends StatelessWidget {
+  const Clientes({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Clientes')),
+      body: Center(
+        child: ElevatedButton(
+          // Regresamos a la pantalla anterior.
+          onPressed: () {
+            Navigator.pop(context);
+          },
+          child: const Text('Regresar'),
+        ),
+      ),
+    );
+  }
+}</div></section>
+<section class="card"><h2>✏️ Ejercicios</h2><div class="exercise">1. Reproducir Principal → Clientes.</div><div class="exercise">2. Crear Productos y método <code>abrirProductos()</code>.</div><label class="check"><input type="checkbox" data-c="4"> Unidad completada</label></section><div class="pager"><a class="btn" href="03-alertdialog.html">← Anterior</a><a class="btn" href="05-menu.html">Siguiente →</a></div></main><footer>CTA • Flutter/Dart</footer><script src="progreso.js"></script></body></html>

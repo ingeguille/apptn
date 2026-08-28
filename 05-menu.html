@@ -1,0 +1,82 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Unidad 5 · Menú principal</title><link rel="stylesheet" href="estilos.css"></head><body><header><div class="w"><b>CTA • Flutter / Dart</b><h1>Unidad 5 · Menú principal</h1><p>Proceso completo, teoría, código comentado y ejercicios.</p><div class="progress"><b>Progreso: <span data-p>0%</span></b><div class="track"><div class="fill" data-f></div></div><small><span data-d>0</span> de 6 unidades</small></div></div></header><nav><div class="w nav"><a href="index.html">🏠 Inicio</a><a href="01-botones.html">1. Botones</a><a href="02-snackbar.html">2. SnackBar</a><a href="03-alertdialog.html">3. AlertDialog</a><a href="04-navegacion.html">4. Navegación</a><a href="05-menu.html">5. Menú</a><a href="06-integrador.html">6. Integrador</a></div></nav><main class="w"><section class="card"><h2>Introducción</h2><p>Un menú reúne las opciones principales. Cada opción tendrá <b>su propio método</b>, haciendo que cada botón sea fácil de leer.</p></section>
+<section class="card"><h2>📘 Mini manual</h2><div class="flow">Alumnos → abrirAlumnos() &nbsp; | &nbsp; Materias → abrirMaterias() &nbsp; | &nbsp; Acerca de → abrirAcercaDe()</div></section>
+<section class="card"><h2>🛠️ Estructura</h2><div class="code">lib/
+├── main.dart
+├── principal.dart
+├── alumnos.dart
+├── materias.dart
+└── acercade.dart</div></section>
+<section class="card"><h2>👨‍🏫 principal.dart completo</h2><div class="code">import 'package:flutter/material.dart';
+import 'alumnos.dart';
+import 'materias.dart';
+import 'acercade.dart';
+
+class Principal extends StatefulWidget {
+  const Principal({super.key});
+
+  @override
+  State&lt;Principal&gt; createState() =&gt; _PrincipalState();
+}
+
+class _PrincipalState extends State&lt;Principal&gt; {
+
+  // Método para abrir Alumnos.
+  void abrirAlumnos() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) =&gt; const Alumnos(),
+      ),
+    );
+  }
+
+  // Método para abrir Materias.
+  void abrirMaterias() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) =&gt; const Materias(),
+      ),
+    );
+  }
+
+  // Método para abrir Acerca de.
+  void abrirAcercaDe() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) =&gt; const AcercaDe(),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Menú Principal')),
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+
+            ElevatedButton(
+              onPressed: abrirAlumnos,
+              child: const Text('Alumnos'),
+            ),
+
+            ElevatedButton(
+              onPressed: abrirMaterias,
+              child: const Text('Materias'),
+            ),
+
+            ElevatedButton(
+              onPressed: abrirAcercaDe,
+              child: const Text('Acerca de'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}</div></section>
+<section class="card"><h2>✏️ Ejercicios</h2><div class="exercise">1. Crear las tres pantallas y completar sus métodos de navegación.</div><div class="exercise">2. Agregar una cuarta opción “Configuración” y su método <code>abrirConfiguracion()</code>.</div><label class="check"><input type="checkbox" data-c="5"> Unidad completada</label></section><div class="pager"><a class="btn" href="04-navegacion.html">← Anterior</a><a class="btn" href="06-integrador.html">Siguiente →</a></div></main><footer>CTA • Flutter/Dart</footer><script src="progreso.js"></script></body></html>
